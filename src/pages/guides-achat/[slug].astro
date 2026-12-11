@@ -1,7 +1,8 @@
 ---
 import Layout from "../../layouts/Layout.astro"
 import { GUIDES } from "../../data/guides.js"
-import { SITE } from "../../data/nav.js"
+import { SITE, formatPrice } from "../../data/nav.js"
+import { getProduct } from "../../data/products.js"
 import { absoluteUrl, articleLd, breadcrumbLd, faqLd } from "../../data/seo.js"
 
 export function getStaticPaths() {
@@ -11,63 +12,162 @@ export function getStaticPaths() {
 const guide = GUIDES.find((g) => g.slug === Astro.params.slug)
 if (!guide) throw new Error("Guide introuvable")
 
-function toHtml(md) {
-  const withMarks = md
-    .replace(/^### (.*)$/gm, "<h3>$1</h3>")
-    .replace(/^## (.*)$/gm, "<h2>$1</h2>")
+const slugify = (s) =>
+  s
+    .toLowerCase()
+    .normalize("NFD")
+    .replace(/[̀-ͯ]/g, "")
+    .replace(/[^a-z0-9]+/g, "-")
+    .replace(/^-|-$/g, "")
+
+function inline(s) {
+  return s
     .replace(/\*\*(.*?)\*\*/g, "<strong>$1</strong>")
     .replace(/\[(.*?)\]\((.*?)\)/g, '<a href="$2">$1</a>')
-  return withMarks
+}
+
+/** Mini-markdown : ## / ###, listes - et 1., tableaux |…|, paragraphes. Renvoie aussi le sommaire (h2). */
+function render(md) {
+  const toc = []
+  const html = md
     .split(/\n\n+/)
-    .map((p) => (p.startsWith("<h") ? p : `<p>${p.replace(/\n/g, "<br/>")}</p>`))
+    .map((block) => {
+      const b = block.trim()
+      const lines = b.split("\n")
+      if (b.startsWith("## ")) {
+        const text = b.slice(3).trim()
+        const id = slugify(text)
+        toc.push({ id, text })
+        return `<h2 id="${id}">${inline(text)}</h2>`
+      }
+      if (b.startsWith("### ")) return `<h3>${inline(b.slice(4).trim())}</h3>`
+      if (lines.every((l) => l.trim().startsWith("|"))) {
+        const rows = lines
+          .filter((l) => !/^\|\s*-/.test(l.trim()))
+          .map((l) =>
+            l
+              .trim()
+              .replace(/^\||\|$/g, "")
+              .split("|")
+              .map((c) => c.trim()),
+          )
+        const [head, ...body] = rows
+        return `<div class="table-wrap"><table><thead><tr>${head.map((c) => `<th>${inline(c)}</th>`).join("")}</tr></thead><tbody>${body
+          .map((r) => `<tr>${r.map((c) => `<td>${inline(c)}</td>`).join("")}</tr>`)
+          .join("")}</tbody></table></div>`
+      }
+      if (lines.every((l) => /^- /.test(l))) return `<ul>${lines.map((l) => `<li>${inline(l.slice(2))}</li>`).join("")}</ul>`
+      if (lines.every((l) => /^\d+\. /.test(l)))
+        return `<ol>${lines.map((l) => `<li>${inline(l.replace(/^\d+\. /, ""))}</li>`).join("")}</ol>`
+      // Paragraphe suivi d'une liste dans le même bloc
+      const firstItem = lines.findIndex((l) => /^- /.test(l))
+      if (firstItem > 0 && lines.slice(firstItem).every((l) => /^- /.test(l))) {
+        return `<p>${inline(lines.slice(0, firstItem).join(" "))}</p><ul>${lines
+          .slice(firstItem)
+          .map((l) => `<li>${inline(l.slice(2))}</li>`)
+          .join("")}</ul>`
+      }
+      return `<p>${inline(lines.join(" "))}</p>`
+    })
     .join("")
+  return { html, toc }
 }
 
-/** Extract **Question?** style or bold lead sentences as light FAQ when possible */
-function extractFaqs(body) {
-  const faqs = []
-  const blocks = body.split(/\n\n+/)
-  for (const block of blocks) {
-    const m = block.match(/^\*\*([^*?]+\?)\*\*\s*([\s\S]+)/)
-    if (m) {
-      faqs.push({
-        q: m[1].trim(),
-        a: m[2].replace(/\*\*/g, "").replace(/\[(.*?)\]\((.*?)\)/g, "$1").trim(),
-      })
-    }
-  }
-  return faqs.slice(0, 6)
-}
+const { html, toc } = render(guide.body)
+const words = guide.body.split(/\s+/).length
+const readingMinutes = Math.max(1, Math.round(words / 220))
+const dateFmt = new Intl.DateTimeFormat("fr-FR", { day: "numeric", month: "long", year: "numeric", timeZone: "UTC" })
+const updatedLabel = guide.updated ? dateFmt.format(new Date(guide.updated)) : null
 
-const html = toHtml(guide.body)
-const related = GUIDES.filter((g) => g.slug !== guide.slug).slice(0, 4)
-const faqs = extractFaqs(guide.body)
+const products = (guide.products || []).map(getProduct).filter(Boolean)
+const relatedSlugs = guide.related?.length ? guide.related : GUIDES.filter((g) => g.slug !== guide.slug).map((g) => g.slug)
+const related = relatedSlugs
+  .map((s) => GUIDES.find((g) => g.slug === s))
+  .filter(Boolean)
+  .slice(0, 4)
+const faqs = guide.faqs || []
+
 const pageUrl = absoluteUrl(`/guides-achat/${guide.slug}`)
 const crumbs = breadcrumbLd([
   { name: "Accueil", item: `${SITE.url}/` },
   { name: "Guides d'achat", item: absoluteUrl("/guides-achat") },
   { name: guide.title, item: pageUrl },
 ])
-const article = articleLd(guide)
+const article = articleLd(guide, products[0]?.image)
 const faqSchema = faqLd(faqs)
 ---
 
-<Layout title={`${guide.title} | Guide`} description={guide.description}>
+<Layout title={`${guide.title} | Guide`} description={guide.description} ogImage={products[0]?.image}>
   <script type="application/ld+json" set:html={JSON.stringify(crumbs)} />
   <script type="application/ld+json" set:html={JSON.stringify(article)} />
   {faqSchema && <script type="application/ld+json" set:html={JSON.stringify(faqSchema)} />}
-  <article class="page">
+  <article class="page guide">
     <p class="crumb">
       <a href="/">Accueil</a> / <a href="/guides-achat">Guides d'achat</a> / {guide.title}
     </p>
     <h1 class="page-title">{guide.title}</h1>
     <p class="page-sub">{guide.description}</p>
+    <p class="guide-meta">
+      {updatedLabel && <span>Mis à jour le <time datetime={guide.updated}>{updatedLabel}</time></span>}
+      <span>{readingMinutes} min de lecture</span>
+    </p>
+
+    {
+      toc.length >= 3 && (
+        <nav class="guide-toc" aria-label="Sommaire">
+          <p class="guide-toc__title">Sommaire</p>
+          <ol>
+            {toc.map((t) => (
+              <li>
+                <a href={`#${t.id}`}>{t.text}</a>
+              </li>
+            ))}
+          </ol>
+        </nav>
+      )
+    }
+
     <div class="prose" set:html={html} />
+
+    {
+      products.length > 0 && (
+        <section class="seo-block guide-products">
+          <h2>Produits cités dans ce guide</h2>
+          <div class="grid">
+            {products.map((p) => (
+              <a href={`/p/${p.slug}`} class="product-card">
+                <div class="thumb">
+                  <img src={p.image} alt={`${p.name} ${p.brand} — ${p.category}`} loading="lazy" decoding="async" />
+                </div>
+                <h3>{p.name}</h3>
+                <div class="cat">{p.category}</div>
+                <div class="price">{formatPrice(p.price)}</div>
+                <div class="price-note">Prix indicatif · Bientôt disponible</div>
+              </a>
+            ))}
+          </div>
+        </section>
+      )
+    }
+
+    {
+      faqs.length > 0 && (
+        <section class="seo-block seo-faq">
+          <h2>Questions fréquentes</h2>
+          {faqs.map((f) => (
+            <details>
+              <summary>{f.q}</summary>
+              <p>{f.a}</p>
+            </details>
+          ))}
+        </section>
+      )
+    }
 
     {
       related.length > 0 && (
         <section class="seo-block">
-          <h2>Autres guides utiles</h2>
+          <h2>Guides liés</h2>
           <ul class="seo-links">
             {related.map((g) => (
               <li>
@@ -76,11 +176,7 @@ const faqSchema = faqLd(faqs)
             ))}
           </ul>
           <p style="margin-top:16px">
-            <a href="/gants-de-boxe">Voir les gants de boxe</a>
-            {" · "}
-            <a href="/gants-mma">Voir les gants MMA</a>
-            {" · "}
-            <a href="/equipement-debutant">Équipement débutant</a>
+            <a href="/guides-achat">Tous les guides d’achat</a>
           </p>
         </section>
       )

@@ -2228,6 +2228,93 @@ body:has(.cat-band) {
   text-decoration: underline;
 }
 
+.prose h2 {
+  scroll-margin-top: 90px;
+}
+
+.prose h3 {
+  font-size: 19px;
+  font-weight: 700;
+  margin: 24px 0 8px;
+}
+
+.prose p {
+  margin: 0 0 14px;
+}
+
+.prose ul,
+.prose ol {
+  margin: 0 0 16px;
+  padding-left: 1.3rem;
+}
+
+.prose li {
+  margin-bottom: 6px;
+}
+
+.prose .table-wrap {
+  overflow-x: auto;
+  margin: 8px 0 20px;
+}
+
+.prose table {
+  width: 100%;
+  border-collapse: collapse;
+  font-size: 15px;
+  line-height: 1.5;
+}
+
+.prose th,
+.prose td {
+  text-align: left;
+  padding: 10px 12px;
+  border-bottom: 1px solid var(--line);
+  vertical-align: top;
+}
+
+.prose th {
+  font-weight: 700;
+  background: var(--soft, #f4f4f4);
+}
+
+.guide-meta {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 16px;
+  font-size: 14px;
+  color: var(--muted);
+  margin: -12px 0 24px;
+}
+
+.guide-toc {
+  max-width: 720px;
+  border: 1px solid var(--line);
+  border-radius: 8px;
+  padding: 16px 20px;
+  margin: 0 0 32px;
+}
+
+.guide-toc__title {
+  font-weight: 700;
+  margin: 0 0 8px;
+}
+
+.guide-toc ol {
+  margin: 0;
+  padding-left: 1.2rem;
+  display: grid;
+  gap: 4px;
+}
+
+.guide-toc a {
+  text-decoration: underline;
+  text-underline-offset: 3px;
+}
+
+.guide-products {
+  max-width: none;
+}
+
 .crumb {
   font-size: 14px;
   color: var(--muted);

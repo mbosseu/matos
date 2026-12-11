@@ -226,13 +226,16 @@ export function itemListLd(name, url, products) {
   }
 }
 
-export function articleLd(guide) {
+export function articleLd(guide, image) {
   return {
     "@context": "https://schema.org",
     "@type": "Article",
     headline: guide.title,
     description: guide.description,
     inLanguage: "fr-FR",
+    ...(guide.published ? { datePublished: guide.published } : {}),
+    ...(guide.updated ? { dateModified: guide.updated } : {}),
+    image: image || absoluteUrl("/logo.png"),
     author: { "@type": "Organization", name: SITE.name },
     publisher: {
       "@type": "Organization",
