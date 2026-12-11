@@ -10,17 +10,17 @@ const bySlug = (slug) => PRODUCTS.find((p) => p.slug === slug)
 const slides = [
   {
     id: "hero-legacy",
-    art: "/hero-stage.png",
+    art: "/hero-stage.webp",
     image: (bySlug("protege-tibias-pieds-mma-legacy") || PRODUCTS[2]).image,
     alt: (bySlug("protege-tibias-pieds-mma-legacy") || PRODUCTS[2]).name,
-    title: "LE MATOS DES\nCOMBATTANTS",
+    title: "BOUTIQUE DE BOXE\nET MMA",
     text: "Gants de boxe, gants MMA, protections et équipement de sports de combat. Catalogue Metal Boxe. Vente bientôt ouverte — inscris-toi pour être prévenu.",
     cta: "Voir les gants",
     href: "/gants-de-boxe",
   },
   {
     id: "hero-mma",
-    image: "/hero/mma-nobg.png",
+    image: "/hero/mma-nobg.webp",
     alt: (bySlug("gants-mma-the-shell-noir") || PRODUCTS[1]).name,
     title: "GANTS MMA\nMAIN LIBRE",
     text: "Sparring et combat. La mousse encaisse, les doigts restent libres pour les saisies.",
@@ -29,7 +29,7 @@ const slides = [
   },
   {
     id: "hero-boxe",
-    image: "/hero/boxe-nobg.png",
+    image: "/hero/boxe-nobg.webp",
     alt: (bySlug("gants-de-boxe-legacy-horse-hair-noir") || PRODUCTS[0]).name,
     title: "LEGACY\nHORSE HAIR",
     text: "Le gant signature Metal Boxe : densité, maintien et finition premium pour les rounds qui comptent.",
@@ -51,7 +51,7 @@ const categoryBands = [
     titleLine1: "Le premier matos.",
     titleLine2: "Celui qui reste dans le sac.",
     href: "/gants-de-boxe",
-    image: "/hero/boxe-nobg.png",
+    image: "/hero/boxe-nobg.webp",
     imageAlt: gantsBoxe?.name || "Gants de boxe",
     watermark: "BOXE",
     sideLabel: "Fight Different",
@@ -70,7 +70,7 @@ const categoryBands = [
     titleLine1: "Sparrer sans se",
     titleLine2: "casser les mains.",
     href: "/gants-mma",
-    image: "/hero/mma-nobg.png",
+    image: "/hero/mma-nobg.webp",
     imageAlt: gantsMma?.name || "Gants MMA",
     watermark: "MMA",
     sideLabel: "",
@@ -89,7 +89,7 @@ const categoryBands = [
     titleLine1: "Protégez vos tibias.",
     titleLine2: "Avancez sans limite.",
     href: "/protections-mma",
-    image: "/hero/tibias-nobg.png",
+    image: "/hero/tibias-nobg.webp",
     imageAlt: tibias?.name || "Protège-tibias",
     watermark: "PROTECTION",
     sideLabel: "Discipline\nPerformance\nRésultats",
@@ -108,7 +108,7 @@ const categoryBands = [
     titleLine1: "Sécurité et confort",
     titleLine2: "à chaque round.",
     href: "/protections-boxe",
-    image: "/hero/casque-nobg.png",
+    image: "/hero/casque-nobg.webp",
     imageAlt: casque?.name || "Casque de boxe",
     watermark: "CASQUE",
     sideLabel: "Plus qu'un sport\nun état d'esprit",
@@ -127,7 +127,7 @@ const categoryBands = [
     titleLine1: "Maintien optimal",
     titleLine2: "pour protéger vos mains.",
     href: "/accessoires-boxe",
-    image: "/hero/bandes-nobg.png",
+    image: "/hero/bandes-nobg.webp",
     imageAlt: bandes?.name || "Bandes de boxe",
     watermark: "BANDES",
     sideLabel: "Prépare\nCombat\nProgresse",
@@ -175,7 +175,7 @@ const websiteLd = {
 ---
 
 <Layout
-  title={`Matos de boxe | Équipement boxe et MMA en France`}
+  title="Boutique de boxe et MMA | Matos de boxe"
   description={SITE.description}
 >
   <script type="application/ld+json" set:html={JSON.stringify(orgLd)} />
@@ -211,9 +211,18 @@ const websiteLd = {
       </h2>
       <div class="why-band__prose">
         <p>
-          On équipe les pratiquants, pas les vitrines. Ici tu trouves du <strong>matos de boxe</strong> et du
-          <strong> matériel MMA</strong> Metal Boxe : gants, protections, textile. Les fiches sont écrites comme on
-          parle au bord du ring — tailles, usage, niveau.
+          Matos de boxe est une <strong>boutique de boxe et de MMA en préparation</strong>.
+          Notre catalogue Metal Boxe rassemble des gants, protections et accessoires pour l’entraînement.
+          Consulte le <a href="/matos-de-boxe">matériel de boxe</a> ou le
+          <a href="/materiel-mma"> matériel MMA</a> selon ta discipline.
+        </p>
+        <p>
+          Pour comparer les modèles, chaque fiche présente les tailles prévues, l’usage, les caractéristiques
+          et le prix indicatif. Tu cherches une première paire ? Commence par les
+          <a href="/gants-de-boxe"> gants de boxe</a> et le
+          <a href="/guides-achat/comment-choisir-ses-gants-de-boxe"> guide de choix des gants</a>.
+          Pour compléter ton équipement, explore les <a href="/protections-boxe">protections</a>, les
+          <a href="/accessoires-boxe"> bandes</a> et les <a href="/sacs-de-frappe">sacs de frappe</a>.
         </p>
         <p>
           La boutique prépare son ouverture nationale. Les articles sont visibles, les commandes pas encore ouvertes.

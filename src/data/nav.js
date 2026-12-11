@@ -4,7 +4,7 @@ export const SITE = {
   url: "https://www.matos-de-boxe.fr",
   tagline: "L'équipement des combattants",
   description:
-    "Boutique spécialisée matos de boxe, gants MMA, protections et matériel de sports de combat en France. Catalogue Metal Boxe, ouverture de la vente prochaine.",
+    "Matos de boxe, boutique de boxe et MMA : découvre les gants, protections, sacs de frappe et guides de choix. Catalogue Metal Boxe, vente prochainement ouverte.",
 }
 
 export const NAV = [
@@ -17,7 +17,7 @@ export const NAV = [
         title: "À la une",
         links: [
           { label: "Nouveautés", href: "/nouveau" },
-          { label: "Indispensables", href: "/matos-de-boxe" },
+          { label: "Matériel de boxe", href: "/matos-de-boxe" },
           { label: "Équipement débutant", href: "/equipement-debutant" },
           { label: "Guides d'achat", href: "/guides-achat" },
         ],
@@ -188,10 +188,10 @@ export const CATEGORIES = {
   },
   "matos-de-boxe": {
     slug: "matos-de-boxe",
-    title: "Matos de boxe — équipement et matériel | France",
-    h1: "Matos de boxe",
+    title: "Matériel de boxe : gants, protections et sacs",
+    h1: "Matériel de boxe",
     intro:
-      "Tout le matos de boxe pour s’entraîner et sparrer en France : gants, protections, sacs et accessoires Metal Boxe, pensé pour le pratiquant.",
+      "Compare le matériel de boxe Metal Boxe : gants, protections, bandes et sacs de frappe. Consulte les tailles, les usages et les prix indicatifs avant l’ouverture des ventes.",
     filter: (p) => ["boxe", "entrainement", "accessoires"].includes(p.family),
   },
   "gants-de-boxe": {

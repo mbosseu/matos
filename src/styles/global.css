@@ -1492,7 +1492,7 @@ body:has(.cat-band) {
   transform: translateX(-50%);
   z-index: 1;
   pointer-events: none;
-  background: url("/ref-bands/splash.png") center bottom / contain no-repeat;
+  background: url("/ref-bands/splash.webp") center bottom / contain no-repeat;
   opacity: 0.72;
 }
 
@@ -2003,6 +2003,12 @@ body:has(.cat-band) {
   font-size: 28px;
   font-weight: 500;
   margin: 12px 0 4px;
+}
+
+.page-title-row {
+  display: flex;
+  align-items: baseline;
+  gap: 0.3em;
 }
 
 .page-sub {

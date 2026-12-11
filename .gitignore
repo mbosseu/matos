@@ -19,3 +19,6 @@ mirror_site.py
 seed_products.py
 site_cloner.py
 _parse_mb.py
+
+# Images de référence design (ne pas publier)
+design-refs/

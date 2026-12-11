@@ -51,7 +51,10 @@ const faqSchema = faqLd(faqs)
     <p class="crumb"><a href="/">Accueil</a> / {cat.h1}</p>
     <div class="listing-head">
       <div>
-        <h1 class="page-title">{cat.h1} (<span data-result-count>{items.length}</span>)</h1>
+        <div class="page-title-row">
+          <h1 class="page-title">{cat.h1}</h1>
+          <span class="page-title page-count">(<span data-result-count>{items.length}</span>)</span>
+        </div>
         <p class="page-sub">{cat.intro}</p>
       </div>
     </div>
@@ -79,6 +82,46 @@ const faqSchema = faqLd(faqs)
         <p class="empty">Catalogue en cours d’intégration pour cette catégorie.</p>
       )
     }
+
+    {slug === "matos-de-boxe" && (
+      <section class="seo-block">
+        <h2>Quel matériel choisir pour ton entraînement de boxe ?</h2>
+        <p>
+          Le choix dépend d’abord de ta pratique : cours en club, travail au sac ou échanges avec un partenaire.
+          Avant de compléter ton sac, demande à ton club ce qu’il met à disposition et quel équipement il exige.
+          Tu pourras ensuite comparer les modèles de ce catalogue selon leur usage et ton budget.
+        </p>
+        <h3>Gants : comparer l’usage avant le modèle</h3>
+        <p>
+          Les <a href="/gants-de-boxe">gants de boxe</a> du catalogue ont des tailles et des usages différents.
+          Sur chaque fiche, vérifie les onces proposées, la fermeture et les indications pour le sac ou le sparring.
+          Les onces correspondent au poids du gant ; elles ne suffisent pas à déterminer son ajustement à ta main.
+          Notre <a href="/guides-achat/comment-choisir-ses-gants-de-boxe">guide pour choisir ses gants</a>
+          t’aide à comparer ces critères.
+        </p>
+        <h3>Bandes et protections : compléter selon les consignes du club</h3>
+        <p>
+          Consulte les <a href="/accessoires-boxe">bandes et accessoires de boxe</a> ainsi que les
+          <a href="/protections-boxe"> protections de boxe</a>. Vérifie les tailles et les conditions
+          d’utilisation de chaque modèle avec ton entraîneur. Pour une pratique avec des coups de pied,
+          explore aussi les <a href="/protections-mma">protections MMA</a>.
+        </p>
+        <h3>Sac de frappe : prévoir l’espace et l’installation</h3>
+        <p>
+          Avant de choisir un <a href="/sacs-de-frappe">sac de frappe</a>, compare ses dimensions, son poids
+          et son mode de fixation. Vérifie les contraintes du support auprès du fabricant et prévois l’espace
+          nécessaire pour te déplacer autour. Le
+          <a href="/guides-achat/comment-choisir-un-sac-de-frappe"> guide des sacs de frappe</a>
+          présente les critères à examiner.
+        </p>
+        <h3>Prix et disponibilité du catalogue</h3>
+        <p>
+          Les prix affichés sont indicatifs et aucune commande n’est encore possible. Les fiches permettent
+          de consulter les caractéristiques et de demander une alerte pour l’ouverture. Pour une question
+          sur le catalogue, utilise la <a href="/contact">page contact</a>.
+        </p>
+      </section>
+    )}
 
     {
       relatedGuides.length > 0 && (

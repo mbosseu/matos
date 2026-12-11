@@ -35,14 +35,9 @@ const jsonLd = {
   image: [product.image],
   description: product.description.replace(/\s+/g, " ").trim().slice(0, 5000),
   category: product.category,
-  offers: {
-    "@type": "Offer",
-    priceCurrency: "EUR",
-    price: String(product.price),
-    availability: "https://schema.org/PreOrder",
-    url: pageUrl,
-    seller: { "@type": "Organization", name: SITE.name, url: SITE.url },
-  },
+  url: pageUrl,
+  // Pas d'Offer tant que la vente n'est pas ouverte : aucune commande ni précommande possible.
+  // À rétablir (avec la disponibilité réelle) à l'ouverture des ventes.
 }
 const crumbs = breadcrumbLd([
   { name: "Accueil", item: `${SITE.url}/` },
