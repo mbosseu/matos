@@ -20,10 +20,18 @@ export const CATEGORY_GUIDES = {
   ],
   "matos-de-boxe": ["quel-matos-de-boxe-acheter-pour-debuter", "materiel-de-boxe-anglaise-les-indispensables"],
   "materiel-mma": ["matos-mma-les-essentiels-pour-debuter", "quel-equipement-pour-commencer-le-mma"],
-  "sports-de-combat": ["quel-equipement-pour-les-sports-de-combat", "gants-mma-ou-gants-de-boxe"],
+  "sports-de-combat": [
+    "quel-equipement-pour-les-sports-de-combat",
+    "protections-de-boxe-casque-protege-dents-protege-tibias",
+    "gants-mma-ou-gants-de-boxe",
+  ],
   "textile-combat": ["quel-equipement-pour-commencer-le-mma", "materiel-de-boxe-pour-enfant"],
-  nouveau: ["quel-matos-de-boxe-acheter-pour-debuter", "comment-choisir-ses-gants-de-boxe"],
-  "arts-martiaux": ["quel-equipement-pour-les-sports-de-combat"],
+  nouveau: ["comment-choisir-ses-gants-de-boxe", "gants-mma-ou-gants-de-boxe", "materiel-de-boxe-pour-enfant"],
+  "arts-martiaux": [
+    "quel-equipement-pour-les-sports-de-combat",
+    "protections-de-boxe-casque-protege-dents-protege-tibias",
+    "quel-equipement-pour-commencer-le-mma",
+  ],
 }
 
 /** FAQ par catégorie (FAQPage schema + contenu visible) */
@@ -124,8 +132,12 @@ export const CATEGORY_FAQS = {
   ],
   "sports-de-combat": [
     {
-      q: "Boxe, MMA ou arts martiaux : quel équipement ?",
-      a: "Chaque discipline a ses contraintes. Les gants, protections et textile changent : suis les guides d’achat selon ton sport.",
+      q: "Quel équipement pour la boxe thaï ou le kick-boxing ?",
+      a: "Des gants de boxe (souvent à poignet long en thaï), des bandes, un protège-dents et des protège-tibias-pieds dès que tu sparres avec les jambes. Le casque dépend du règlement de ton club.",
+    },
+    {
+      q: "Le même matériel sert-il dans plusieurs sports de combat ?",
+      a: "En partie : bandes, protège-dents et casque se retrouvent dans la plupart des disciplines pieds-poings. Les gants changent entre la boxe (main fermée) et le MMA (doigts libres).",
     },
   ],
   "textile-combat": [
@@ -136,14 +148,22 @@ export const CATEGORY_FAQS = {
   ],
   nouveau: [
     {
+      q: "Quels produits figurent dans les nouveautés ?",
+      a: "Les modèles Metal Boxe mis en ligne depuis janvier 2026, du plus récent au plus ancien. Le mois d’arrivée est indiqué sur chaque article.",
+    },
+    {
       q: "Les nouveautés sont-elles disponibles à l’achat ?",
       a: "Elles sont visibles au catalogue. La vente n’est pas encore ouverte : inscris-toi sur la fiche pour être prévenu.",
     },
   ],
   "arts-martiaux": [
     {
-      q: "Proposez-vous du matériel d’arts martiaux ?",
-      a: "Le catalogue s’enrichit. Tu y trouveras surtout du matériel de combat (boxe, MMA) Metal Boxe, avec des protections utiles au grappling.",
+      q: "Vendez-vous des kimonos ou des ceintures ?",
+      a: "Non, pas pour l’instant. Le catalogue regroupe ici les protections Metal Boxe utiles au grappling et aux arts martiaux de contact : genouillères, coudières, protège-tibias-pieds et protège-dents.",
+    },
+    {
+      q: "Genouillères et coudières : pour quelle pratique ?",
+      a: "Elles servent surtout au sol : grappling, ju-jitsu brésilien, lutte et MMA. Le néoprène maintient l’articulation et limite les frottements sur le tapis.",
     },
   ],
 }

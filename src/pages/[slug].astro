@@ -1,7 +1,7 @@
 ---
 import Layout from "../layouts/Layout.astro"
 import ListingFilters from "../components/ListingFilters.tsx"
-import { CATEGORIES, SITE, formatPrice } from "../data/nav.js"
+import { CATEGORIES, SITE, formatPrice, productAddedOn } from "../data/nav.js"
 import { productsFor } from "../data/products.js"
 import { GUIDES } from "../data/guides.js"
 import {
@@ -24,6 +24,8 @@ const TYPE_LABEL = {
   accessoire: "Accessoires",
   entrainement: "Entraînement",
 }
+
+const MONTH_FMT = new Intl.DateTimeFormat("fr-FR", { month: "long", year: "numeric", timeZone: "UTC" })
 
 const { slug } = Astro.params
 const cat = CATEGORIES[slug]
@@ -72,6 +74,9 @@ const faqSchema = faqLd(faqs)
               {p.colors.length} coloris · {p.brand}
             </div>
             <div class="price">{formatPrice(p.price)}</div>
+            {slug === "nouveau" && productAddedOn(p) && (
+              <div class="cat">Arrivé en {MONTH_FMT.format(productAddedOn(p))}</div>
+            )}
             <div class="price-note">Prix indicatif · Bientôt disponible</div>
           </a>
         ))
@@ -82,6 +87,95 @@ const faqSchema = faqLd(faqs)
         <p class="empty">Catalogue en cours d’intégration pour cette catégorie.</p>
       )
     }
+
+    {slug === "nouveau" && (
+      <section class="seo-block">
+        <h2>Les nouveautés 2026 du catalogue</h2>
+        <p>
+          Cette page regroupe uniquement les modèles mis en ligne par Metal Boxe depuis janvier 2026, du plus
+          récent au plus ancien. Le reste du catalogue est classé par discipline :
+          <a href="/matos-de-boxe"> matériel de boxe</a>, <a href="/materiel-mma">matériel MMA</a> et
+          <a href="/sports-de-combat"> sports de combat</a>.
+        </p>
+        <h3>Côté gants</h3>
+        <p>
+          Les gants <a href="/p/gants-de-boxe-ergo90-miami-vibe-noir">Ergo 90 Miami Vibe</a> visent les débutants en
+          boxe. En MMA, les <a href="/p/gants-mma-the-claw-noir">The Claw</a> et les
+          <a href="/p/gants-mma-hybrid"> gants hybrid</a> complètent la gamme, avec des
+          <a href="/p/gants-mma-fitness-one-enfant"> gants Fitness One</a> pour les enfants. Pour comparer, lis
+          <a href="/guides-achat/gants-mma-ou-gants-de-boxe"> gants MMA ou gants de boxe</a>.
+        </p>
+        <h3>Côté protections et entraînement</h3>
+        <p>
+          Les nouveautés comptent aussi un <a href="/p/casque-barre-polycarbonate-noir">casque à barre</a>, des
+          <a href="/p/protege-tibia-pied-blade-miami-vibe"> protège-tibias-pieds Blade</a>, une
+          <a href="/p/genouillere-mma-neoprene"> genouillère</a> et une
+          <a href="/p/coudiere-mma-neoprene"> coudière</a> en néoprène, ainsi que le
+          <a href="/p/sac-de-frappe-plein-club-line"> sac de frappe Club Line</a>.
+        </p>
+      </section>
+    )}
+
+    {slug === "sports-de-combat" && (
+      <section class="seo-block">
+        <h2>Choisir son équipement selon sa discipline</h2>
+        <p>
+          Cette sélection réunit le matériel qui sert dans plusieurs sports de combat pieds-poings. Pour un
+          équipement propre à une discipline, va directement à la bonne catégorie :
+        </p>
+        <ul class="seo-links">
+          <li><a href="/matos-de-boxe">Boxe anglaise : gants, protections, sacs</a></li>
+          <li><a href="/materiel-mma">MMA : gants, protège-tibias, protections</a></li>
+          <li><a href="/arts-martiaux">Arts martiaux et grappling</a></li>
+          <li><a href="/textile-combat">Textile de combat</a></li>
+          <li><a href="/equipement-debutant">Équipement pour débuter</a></li>
+        </ul>
+        <h3>Boxe thaï et kick-boxing</h3>
+        <p>
+          Les coups de pied changent l’équipement : des <a href="/p/gants-de-boxe-cuir-thai-series">gants Thai Series</a>
+          à poignet long pour les pads et le sac, et des <a href="/p/protege-tibia-pied-blade-miami-vibe">protège-tibias-pieds</a>
+          dès que tu sparres jambes. Pour le travail en binôme, le
+          <a href="/p/bouclier-de-frappe-droit"> bouclier de frappe</a> encaisse les kicks.
+        </p>
+        <h3>La base commune à tous les sports de combat</h3>
+        <p>
+          <a href="/p/bandes-de-boxe-elastiques-oko">Bandes</a> et
+          <a href="/p/protege-dents-gel"> protège-dents</a> se retrouvent dans presque toutes les disciplines.
+          Le <a href="/p/casque-barre-polycarbonate-noir">casque à barre</a> protège le visage lors des sparrings.
+          Vérifie toujours le règlement de ton club, qui peut imposer un modèle précis. Pour t’orienter, lis
+          <a href="/guides-achat/quel-equipement-pour-les-sports-de-combat"> quel équipement pour les sports de combat</a>.
+        </p>
+      </section>
+    )}
+
+    {slug === "arts-martiaux" && (
+      <section class="seo-block">
+        <h2>Quel matériel pour les arts martiaux ?</h2>
+        <p>
+          Le catalogue Metal Boxe est d’abord pensé pour la boxe et le MMA. Il ne contient pas de kimono, de
+          ceinture ni de matériel de dojo. Certaines protections servent cependant dans les arts martiaux
+          de contact et le grappling ; ce sont elles que regroupe cette page.
+        </p>
+        <h3>Grappling, ju-jitsu brésilien, lutte</h3>
+        <p>
+          Au sol, genoux et coudes frottent et encaissent. La
+          <a href="/p/genouillere-mma-neoprene"> genouillère</a> et la
+          <a href="/p/coudiere-mma-neoprene"> coudière</a> en néoprène les protègent sans gêner les mouvements.
+          Les <a href="/p/gants-mma-hybrid">gants hybrid</a> laissent les doigts libres pour saisir si ta pratique
+          mélange frappe et saisies.
+        </p>
+        <h3>Karaté contact et disciplines avec coups de pied</h3>
+        <p>
+          Les <a href="/p/protege-tibia-pied-blade-miami-vibe">protège-tibias-pieds</a> couvrent le tibia et le
+          cou-de-pied. Le <a href="/p/protege-dents-gel">protège-dents</a> reste indispensable dès qu’il y a contact.
+          Chaque fédération a ses règles d’équipement en compétition : demande à ton professeur avant d’acheter.
+        </p>
+        <p>
+          Pour un équipement de frappe plus complet, consulte les <a href="/protections-mma">protections MMA</a>
+          et le <a href="/materiel-mma">matériel MMA</a>.
+        </p>
+      </section>
+    )}
 
     {slug === "matos-de-boxe" && (
       <section class="seo-block">

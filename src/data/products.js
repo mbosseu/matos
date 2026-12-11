@@ -545,7 +545,8 @@ Complémentaire du sac : le sac ne bouge pas, le bouclier oui.`,
 export function productsFor(slug) {
   const cfg = CATEGORIES[slug]
   if (!cfg) return PRODUCTS
-  return PRODUCTS.filter(cfg.filter)
+  const items = PRODUCTS.filter(cfg.filter)
+  return cfg.sort ? items.sort(cfg.sort) : items
 }
 
 export function getProduct(slug) {

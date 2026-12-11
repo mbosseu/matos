@@ -177,14 +177,45 @@ export const NAV = [
   },
 ]
 
+/** Date de mise en ligne d'un produit chez Metal Boxe, lue dans le paramètre ?v= de sa photo (CDN Shopify). */
+export function productAddedOn(p) {
+  const v = Number((p.image.match(/[?&]v=(\d+)/) || [])[1])
+  return v ? new Date(v * 1000) : null
+}
+
+/** Nouveautés : produits mis en ligne depuis le 1er janvier 2026. */
+export const NEW_SINCE = new Date("2026-01-01T00:00:00Z")
+
+/** Matériel polyvalent pieds-poings et multi-disciplines. */
+const COMBAT_SLUGS = [
+  "gants-de-boxe-cuir-thai-series",
+  "protege-tibia-pied-blade-miami-vibe",
+  "casque-barre-polycarbonate-noir",
+  "bouclier-de-frappe-droit",
+  "protege-dents-gel",
+  "bandes-de-boxe-elastiques-oko",
+  "fight-short-enfant-noir",
+]
+
+/** Matériel utile au grappling, au karaté contact et aux disciplines avec coups de pied. */
+const ARTS_MARTIAUX_SLUGS = [
+  "genouillere-mma-neoprene",
+  "coudiere-mma-neoprene",
+  "protege-tibia-pied-blade-miami-vibe",
+  "protege-dents-gel",
+  "gants-mma-hybrid",
+  "fight-short-enfant-noir",
+]
+
 export const CATEGORIES = {
   nouveau: {
     slug: "nouveau",
-    title: "Nouveautés matos de boxe et MMA | France",
+    title: "Nouveautés boxe et MMA 2026 — derniers modèles Metal Boxe",
     h1: "Nouveautés",
     intro:
-      "Dernières arrivées Metal Boxe : gants de boxe, gants MMA, protections et textile. Catalogue national matos-de-boxe.fr, vente bientôt ouverte.",
-    filter: () => true,
+      "Les modèles Metal Boxe arrivés au catalogue en 2026 : gants Ergo 90 et The Claw, gants hybrid, protections MMA en néoprène, casque à barre, sac de frappe Club Line et tenues enfant. Du plus récent au plus ancien.",
+    filter: (p) => (productAddedOn(p) || 0) >= NEW_SINCE,
+    sort: (a, b) => (productAddedOn(b) || 0) - (productAddedOn(a) || 0),
   },
   "matos-de-boxe": {
     slug: "matos-de-boxe",
@@ -244,19 +275,21 @@ export const CATEGORIES = {
   },
   "sports-de-combat": {
     slug: "sports-de-combat",
-    title: "Équipement sports de combat — boxe, MMA, arts martiaux",
+    title: "Équipement sports de combat — boxe thaï, kick et pieds-poings",
     h1: "Sports de combat",
     intro:
-      "Équipement pour la boxe, le MMA et les sports de combat. Boutique en ligne nationale : un seul endroit pour ton matos.",
-    filter: () => true,
+      "Le matériel polyvalent des sports de combat pieds-poings : gants de boxe thaï, protège-tibias, casque, bouclier de frappe, protège-dents et bandes. Des pièces qui servent en boxe thaï, kick-boxing et MMA.",
+    filter: (p) => COMBAT_SLUGS.includes(p.slug),
+    sort: (a, b) => COMBAT_SLUGS.indexOf(a.slug) - COMBAT_SLUGS.indexOf(b.slug),
   },
   "arts-martiaux": {
     slug: "arts-martiaux",
-    title: "Arts martiaux — protections et matériel de combat",
+    title: "Arts martiaux et grappling — genouillères, coudières, protections",
     h1: "Arts martiaux",
     intro:
-      "Matériel utile aux arts martiaux et au grappling : protections, textile et accessoires. Catalogue en cours d’enrichissement.",
-    filter: (p) => p.family === "arts-martiaux",
+      "Protections pour le grappling, le karaté contact et les arts martiaux avec coups de pied : genouillères et coudières en néoprène, protège-tibias-pieds, protège-dents et gants hybrid. Pas de kimono au catalogue pour l’instant.",
+    filter: (p) => ARTS_MARTIAUX_SLUGS.includes(p.slug),
+    sort: (a, b) => ARTS_MARTIAUX_SLUGS.indexOf(a.slug) - ARTS_MARTIAUX_SLUGS.indexOf(b.slug),
   },
   "textile-combat": {
     slug: "textile-combat",
